@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peryahan privacy policy</title>
+<style>
+/* Plain, readable policy page; also hosted publicly later for the Google Play listing */
+:root{color-scheme:dark}
+body{margin:0;background:#120b24;color:#f8efe2;font:16px/1.6 Nunito,system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:28px 18px 48px}
+h1{font:400 30px/1.15 "Lilita One",system-ui,sans-serif;margin:0 0 4px;color:#ffd23f}
+h2{font:400 20px/1.2 "Lilita One",system-ui,sans-serif;margin:22px 0 6px;color:#ffd23f}
+p,li{color:#e9def5}ul{padding-left:20px;margin:6px 0}a{color:#7fc4ff}
+form{display:grid;gap:6px;margin-top:10px}label{font-weight:800;font-size:14px}textarea,input[type=email]{font:16px/1.4 Nunito,system-ui,sans-serif;color:#f8efe2;background:#0006;border:1px solid #33275a;border-radius:10px;padding:10px}button{justify-self:start;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#f5b700;color:#2a1208;font:800 16px Nunito,system-ui,sans-serif;cursor:pointer}button:disabled{opacity:.6}#cStatus{min-height:1.4em;color:#ffd23f}
+.meta{color:#c3b6d6;font-size:14px;margin:0 0 12px}
+</style>
+</head>
+<body>
+<main id="policy">
+<h1>Privacy policy</h1>
+<p class="meta">Peryahan · effective November 30, 2026 · app version 0.4.0</p>
+<p>Peryahan is a play-money perya game for adults 18 and older. It has no accounts, no purchases and no real-money gambling. This page explains what information the app keeps and what it sends.</p>
+
+<h2>What stays on your phone</h2>
+<ul>
+<li>Your coins, coin history, level, achievements, missions, round history, settings and a local event log are saved in the app's storage on your device. They are not sent to us.</li>
+<li>You can delete all of it at any time with Settings → Reset all progress. Uninstalling the app also deletes it.</li>
+</ul>
+
+<h2>Messages you send us</h2>
+<ul>
+<li>If you use "Message us", we receive your message, the type you picked (bug, idea, question or other), the email address you typed (only if you add one), the app version, the last game you opened, and a basic device description (the app or browser version string).</li>
+<li>Messages are delivered to our inbox by Web3Forms, a form-delivery service. We use them only to reply to you and to improve the game. We don't sell or share them.</li>
+<li>To have a message you sent deleted, ask us through "Message us".</li>
+</ul>
+
+<h2>Ads</h2>
+<ul>
+<li>Peryahan offers optional rewarded ads for extra play coins. You never have to watch an ad to play.</li>
+<li>Rewarded ads are provided by Google AdMob. When an ad is shown, Google may collect information such as your device's advertising ID, IP address and how you interact with the ad, to show and measure ads. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>.</li>
+<li>Test versions of the app show a sample ad instead, and no ad information is collected.</li>
+</ul>
+
+<h2>Children</h2>
+<p>Peryahan is for adults 18 and older and is not directed at children. We don't knowingly collect information from anyone under 18.</p>
+
+<h2>Changes</h2>
+<p>When the app changes how it handles information, we'll update this page and its effective date.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy or a request to delete a message you sent? Use "Message us" in the app (lobby or Settings), or the form below.</p>
+<form id="contact" novalidate>
+<label for="cMsg">Your message</label>
+<textarea id="cMsg" maxlength="1000" rows="5" required></textarea>
+<label for="cEmail">Your email (so we can reply)</label>
+<input id="cEmail" type="email" autocomplete="email" required>
+<input type="checkbox" id="cBot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<button type="submit" id="cSend">Send</button>
+<p id="cStatus" role="status"></p>
+</form>
+<script>
+{const f=document.getElementById('contact'),st=document.getElementById('cStatus'),btn=document.getElementById('cSend');
+f.addEventListener('submit',async e=>{e.preventDefault();st.textContent='';
+ const msg=document.getElementById('cMsg').value.trim(),em=document.getElementById('cEmail').value.trim();
+ if(document.getElementById('cBot').checked)return;
+ if(msg.length<5){st.textContent='Please write a little more.';return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){st.textContent='Please enter a valid email so we can reply.';return}
+ btn.disabled=true;btn.textContent='Sending…';
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify({access_key:'0a26617e-50a0-49ac-b365-accfa1140e33',subject:'Peryahan website: privacy/contact',from_name:'Peryahan website',name:'Website visitor',message:msg,replyto:em,reply_email:em})});
+  const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw 0;f.reset();st.textContent='Message sent. Salamat!'}
+ catch(err){st.textContent='Couldn\'t send right now. Please try again later.'}
+ finally{btn.disabled=false;btn.textContent='Send'}})}
+</script>
+</main>
+</body>
+</html>
